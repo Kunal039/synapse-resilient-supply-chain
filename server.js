@@ -39,8 +39,14 @@ app.post('/api/approve/:scenarioKey', async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Synapse control tower running at http://localhost:${PORT}`);
-  console.log(process.env.ANTHROPIC_API_KEY ? 'LLM reasoning: ENABLED (ANTHROPIC_API_KEY found)' : 'LLM reasoning: template fallback (no ANTHROPIC_API_KEY set)');
-});
+module.exports = app;
+
+// Start a local server only when run directly (`npm start`); on Vercel the
+// exported app is used as a serverless function instead.
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Synapse control tower running at http://localhost:${PORT}`);
+    console.log(process.env.ANTHROPIC_API_KEY ? 'LLM reasoning: ENABLED (ANTHROPIC_API_KEY found)' : 'LLM reasoning: template fallback (no ANTHROPIC_API_KEY set)');
+  });
+}
